@@ -1,0 +1,12 @@
+# 运行/测试产物
+__pycache__/
+*.pyc
+test.pdf
+*.clean.pdf
+proof_*.png
+wm_*.jpeg
+wm_*.jpg
+before_*.png
+after_*.png
+alum_*.png
+.DS_Store
