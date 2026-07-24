@@ -10,3 +10,10 @@ before_*.png
 after_*.png
 alum_*.png
 .DS_Store
+
+# pip/构建产物
+build/
+dist/
+*.egg-info/
+venv/
+.venv/
