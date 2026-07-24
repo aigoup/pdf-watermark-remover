@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdf-watermark-remover"
+name = "pdf-wmrm"
 version = "0.2.0"
 description = "Command-line tool to remove PDF watermarks (OCG layer / text overlay / image / Form XObject), with batch mode. Built on PyMuPDF."
 readme = "README.md"
