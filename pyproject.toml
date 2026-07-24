@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-watermark-remover"
+version = "0.2.0"
+description = "Command-line tool to remove PDF watermarks (OCG layer / text overlay / image / Form XObject), with batch mode. Built on PyMuPDF."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "aigoup" }]
+keywords = ["pdf", "watermark", "remove", "pymupdf", "ocg", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Utilities",
+]
+dependencies = ["PyMuPDF>=1.22"]
+
+[project.urls]
+Homepage = "https://github.com/aigoup/pdf-watermark-remover"
+Repository = "https://github.com/aigoup/pdf-watermark-remover"
+Issues = "https://github.com/aigoup/pdf-watermark-remover/issues"
+
+[project.scripts]
+wmrm = "wmrm:main"
+
+[tool.setuptools]
+py-modules = ["wmrm"]

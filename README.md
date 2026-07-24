@@ -1,6 +1,10 @@
 # wmrm — PDF 水印去除工具
 
+**中文** · [English](README.en.md)
+
 基于开源库 **PyMuPDF** 的命令行工具，去除 PDF 中四类水印，支持单文件与整目录批处理。
+
+![wmrm --help](docs/help.png)
 
 | 类型 | 处理方式 | 是否无损 |
 |---|---|---|
@@ -13,8 +17,25 @@
 
 ## 安装
 
+从源码安装（会自动装好 PyMuPDF 依赖，并注册 `wmrm` 命令）：
+
+```bash
+pip install git+https://github.com/aigoup/pdf-watermark-remover.git
+```
+
+或克隆后本地安装（开发用 `-e` 可编辑安装）：
+
+```bash
+git clone https://github.com/aigoup/pdf-watermark-remover.git
+cd pdf-watermark-remover
+pip install .        # 或 pip install -e .
+```
+
+装好后全局可用 `wmrm` 命令。也可以不安装、直接运行脚本：
+
 ```bash
 python3 -m pip install pymupdf
+python3 wmrm.py inspect in.pdf
 ```
 
 ## 用法
@@ -110,5 +131,8 @@ python3 wmrm.py batch ./画册/ -o ./cleaned/ --recursive --with-text
 
 ## 文件
 
-- `wmrm.py` — 主程序（单文件，无第三方依赖除 PyMuPDF）
+- `wmrm.py` — 主程序（单文件，除 PyMuPDF 外无第三方依赖）
 - `make_test_pdf.py` — 生成含多种水印的测试 PDF
+- `make_screenshot.py` — 重新生成 `docs/help.png`
+
+> 下文示例里 `wmrm` 与 `python3 wmrm.py` 完全等价，按是否安装选用。
