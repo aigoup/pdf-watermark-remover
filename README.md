@@ -120,8 +120,28 @@ python3 wmrm.py batch ./画册/ -o ./cleaned/ --recursive --with-text
 
 ## 局限
 
-- 扫描件里「烧录」进整页位图的水印（水印和内容混在同一张图里）**不处理**，那需要图像修复。
 - 文字水印用 redaction 移除，会连带删掉水印框内重叠的其他文字——对角穿页的大水印请先 `--dry-run` / `-v` 确认。
+- 扫描件里「烧录」进整页位图的水印（水印和内容混在同一张图里）本工具**不处理**——这类需要图像
+  修复，见下面的 `imgwm.py`。
+
+## imgwm.py — 图片烧录水印去除
+
+`wmrm.py` 处理 PDF 里作为**独立对象**的水印；如果水印已经烧进照片像素里
+（微信文章配图、短视频截图这类），要用同目录下的 `imgwm.py`：
+
+```bash
+python3 imgwm.py scan  图片或目录/ --template <模板名>          # 只检测
+python3 imgwm.py clean 图片或目录/ -o 输出目录/ --template <模板名> -v
+python3 imgwm.py learn 样张目录/ --base <初始模板> -o templates/新模板.npy
+```
+
+原理是多尺度模板定位 + 反解半透明混合 + [LaMa](https://github.com/advimman/lama) 神经网络
+补全笔画细节，比传统 `cv2.inpaint` 干净得多。**需要额外装 PyTorch**（建议用独立 venv，
+Intel Mac 上锁定 `torch==2.2.2`）。完整算法说明、CLI 参数、以及一批实测踩过的坑，见
+[`docs/IMAGE-WATERMARK-REMOVAL.md`](docs/IMAGE-WATERMARK-REMOVAL.md)。
+
+> 仓库不附带任何预训练水印模板——模板是从具体某个水印样本学出来的，包含对方的品牌设计，
+> 请用 `learn` 为你自己的场景生成，详见 [`templates/README.md`](templates/README.md)。
 
 ## 许可
 
@@ -131,7 +151,8 @@ python3 wmrm.py batch ./画册/ -o ./cleaned/ --recursive --with-text
 
 ## 文件
 
-- `wmrm.py` — 主程序（单文件，除 PyMuPDF 外无第三方依赖）
+- `wmrm.py` — PDF 水印去除主程序（单文件，除 PyMuPDF 外无第三方依赖）
+- `imgwm.py` — 图片烧录水印去除（需 PyTorch + LaMa，见上）
 - `make_test_pdf.py` — 生成含多种水印的测试 PDF
 - `make_screenshot.py` — 重新生成 `docs/help.png`
 

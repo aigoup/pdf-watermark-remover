@@ -122,8 +122,31 @@ When unsure, run `inspect` or `--dry-run` first, then decide.
 
 ## Limitations
 
-- Watermarks "burned" into a full-page raster of a scanned document (watermark and content in the same bitmap) are **not** handled — that needs image inpainting.
 - Text watermarks are removed via redaction, which also drops any other text overlapping the watermark box — for large diagonal watermarks that cross the page, check with `--dry-run` / `-v` first.
+- Watermarks "burned" into a full-page raster (watermark and content mixed into the same bitmap) are **not** handled by this tool — that needs image inpainting, see `imgwm.py` below.
+
+## imgwm.py — burned-in image watermark removal
+
+`wmrm.py` handles watermarks that exist as **separate objects** inside a PDF. If the watermark
+is already baked into the pixels (WeChat article images, video screenshots, etc.), use `imgwm.py`
+in this repo instead:
+
+```bash
+python3 imgwm.py scan  images_or_dir/ --template <name>
+python3 imgwm.py clean images_or_dir/ -o out_dir/ --template <name> -v
+python3 imgwm.py learn samples_dir/ --base <seed_template> -o templates/new.npy
+```
+
+It locates the watermark with multi-scale template matching, analytically unblends the
+translucent overlay, and repaints stroke detail with [LaMa](https://github.com/advimman/lama)
+neural inpainting — much cleaner than plain `cv2.inpaint`. Requires PyTorch (use a dedicated
+venv; pin `torch==2.2.2` on Intel Macs). Full algorithm writeup, CLI reference, and hard-won
+lessons from a real batch job: [`docs/IMAGE-WATERMARK-REMOVAL.md`](docs/IMAGE-WATERMARK-REMOVAL.md)
+(Chinese).
+
+> No pretrained watermark template ships with this repo — a template is learned from one
+> specific watermark's samples and encodes that party's brand design. Generate your own with
+> `learn`; see [`templates/README.md`](templates/README.md).
 
 ## License
 
@@ -133,6 +156,7 @@ Because it depends on [PyMuPDF](https://github.com/pymupdf/PyMuPDF) (AGPL-3.0 / 
 
 ## Files
 
-- `wmrm.py` — the program (single module, PyMuPDF is the only third-party dependency)
+- `wmrm.py` — PDF watermark remover (single module, PyMuPDF is the only third-party dependency)
+- `imgwm.py` — burned-in image watermark remover (needs PyTorch + LaMa, see above)
 - `make_test_pdf.py` — generates a test PDF with several watermark types
 - `make_screenshot.py` — regenerates `docs/help.png`

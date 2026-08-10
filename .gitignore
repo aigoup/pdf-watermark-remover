@@ -17,3 +17,8 @@ dist/
 *.egg-info/
 venv/
 .venv/
+venv-lama/
+
+# imgwm 学到的水印模板通常包含具体客户/供应商的品牌设计，不进公开仓库
+# (用 imgwm.py learn 为你自己的项目重新生成)
+templates/*.npy

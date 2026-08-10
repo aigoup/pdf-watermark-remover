@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdf-wmrm"
-version = "0.2.0"
-description = "Command-line tool to remove PDF watermarks (OCG layer / text overlay / image / Form XObject), with batch mode. Built on PyMuPDF."
+version = "0.3.0"
+description = "Command-line tools to remove PDF watermarks (OCG layer / text overlay / image / Form XObject) and burned-in image watermarks (LaMa inpainting), with batch mode."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "AGPL-3.0-or-later" }
 authors = [{ name = "aigoup" }]
-keywords = ["pdf", "watermark", "remove", "pymupdf", "ocg", "cli"]
+keywords = ["pdf", "watermark", "remove", "pymupdf", "ocg", "cli", "inpainting", "lama"]
 classifiers = [
     "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
@@ -21,6 +21,11 @@ classifiers = [
 ]
 dependencies = ["PyMuPDF>=1.22"]
 
+# imgwm.py 需要的重依赖(torch+LaMa)是可选的，不拖累只用 wmrm 的用户：
+#   pip install "pdf-wmrm[image]"
+[project.optional-dependencies]
+image = ["numpy<2", "opencv-python-headless", "Pillow", "torch==2.2.2", "simple-lama-inpainting"]
+
 [project.urls]
 Homepage = "https://github.com/aigoup/pdf-watermark-remover"
 Repository = "https://github.com/aigoup/pdf-watermark-remover"
@@ -28,6 +33,7 @@ Issues = "https://github.com/aigoup/pdf-watermark-remover/issues"
 
 [project.scripts]
 wmrm = "wmrm:main"
+imgwm = "imgwm:main"
 
 [tool.setuptools]
-py-modules = ["wmrm"]
+py-modules = ["wmrm", "imgwm"]
